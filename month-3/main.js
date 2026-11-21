@@ -60,24 +60,24 @@ for (const order of orders) {
   statusCount[order.status] = (statusCount[order.status] ?? 0) + 1;
   }
   console.log(statusCount); */
-  
-  /* const orders = [
-    { id: 1, status: 'paid' },
-    { id: 2, status: 'pending' },
-    { id: 3, status: 'paid' },
-    { id: 4, status: 'failed' },
-    { id: 5, status: 'paid' },
-  ];
-  
+
+/* const orders = [
+  { id: 1, status: 'paid' },
+  { id: 2, status: 'pending' },
+  { id: 3, status: 'paid' },
+  { id: 4, status: 'failed' },
+  { id: 5, status: 'paid' },
+];
+ 
 const orderCount = orders.reduce((acc, n)=>{
-  return [...acc, n.status]
+return [...acc, n.status]
 },[]);
 console.log(orderCount) */
 
-  /* const orderCount = orders.reduce((acc, n) => {
-  acc[n.status] = (acc[n.status] ?? 0)  + 1;
-  acc[n.status]
-  return acc
+/* const orderCount = orders.reduce((acc, n) => {
+acc[n.status] = (acc[n.status] ?? 0)  + 1;
+acc[n.status]
+return acc
 },{}) */
 
 /* const nums = [5,3,2]
@@ -187,7 +187,7 @@ localStorage.removeItem('city') */
 
 /* localStorage.setItem('user', JSON.stringify({name: "Monirul", city:'Noida'}));
 const backToObject = JSON.parse(localStorage.getItem('user'));
-console.log(backToObject.city)  */             
+console.log(backToObject.city)  */
 
 /* const nums = [1,2,3];
 const result = nums.map(n => console.log(n));
@@ -201,6 +201,20 @@ console.log(filtered) */
 const result = nums.map(n => `3 X ${n} = ${n*3}`)
 console.log(result) */
 
-localStorage.setItem('gandi-cheez', 'hello world');
+/* localStorage.setItem('gandi-cheez', 'hello world');
 const bad = localStorage.getItem('gandi-cheez');
 console.log(JSON.parse(bad))
+ */
+
+localStorage.setItem('user', JSON.stringify('hello world'));
+function loadUser() {
+  try{
+    const getData = JSON.parse(localStorage.getItem('user'));
+    return getData
+  } catch(e){
+    return null
+    
+  }
+}
+
+console.log(loadUser())
