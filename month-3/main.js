@@ -137,58 +137,6 @@ console.log([10, 9, 100, 1].sort((a, b)=> a - b)); */
 /* console.log(['banana', 'Apple', 'cherry'].sort());
 console.log(['banana', 'Apple', 'cherry'].sort((a, b) => a.localeCompare(b))); */
 
-/* console.log(['apple', 'Banana', 'cherry'].sort());
-console.log(['apple', 'Banana', 'cherry'].sort((a, b) => a.localeCompare(b))); */
-
-// concept :flat
-/* const tags = [['php', 'css'], ['js'], ['html', 'scss']];
-console.log(tags.flat().length); */
-
-
-
-/* localStorage.setItem('user', JSON.stringify({name: "Project Name", city:"Noida"}));
-console.log(JSON.parse(localStorage.getItem('user'))); */
-
-/* const settings = {theme:'dark', fontSize:16};
-const asText = JSON.stringify(settings);
-localStorage.setItem('settings', asText);
-
-const textBack = localStorage.getItem('settings');
-const backToObject = JSON.parse(textBack)
-console.log(backToObject) */
-
-/* localStorage.setItem('user', JSON.stringify({name: "Monirul", city:'Noida'}));
-console.log(JSON.parse(localStorage.getItem('user'))); */
-
-/* console.log(localStorage.getItem('koi-aisi-key-jo-hai-hi-nahi'));
-const saved = localStorage.getItem('koi-aisi-key-jo-hai-hi-nahi');
-console.log(JSON.parse(saved)); */
-/* localStorage.setItem('hell', JSON.stringify('Hello world'));
-const bad = JSON.parse(localStorage.getItem('hell'));
-console.log(bad) */
-
-/* const items = ['b', 'a', 'c'];
-const sorted = items.sort();
-console.log(items === sorted)
-console.log(items) */
-
-/* const list = [1, 2, 3];
-console.log(list.map(n => n * 2))
-console.log(list.map(n => {return n * 2}))
-console.log(list.map(n => {n * 2}))
-console.log(list.map(n => ({val:n}))) */
-
-/* console.log(JSON.stringify({ a: 1, b: undefined, c: null }));
-
-console.log(JSON.stringify({ price: null }), JSON.stringify({ price: undefined })); */
-
-/* function handleSave(n){
-  console.log('chala, n=', n);
-}
-
-const btn = document.querySelector('#theme');
-btn.addEventListener('click', () => handleSave(5)) */
-
 /* const nested = [1, 2, [3,4], [5, 6]];
 console.log(nested.flat()) */
 
@@ -256,3 +204,54 @@ console.log(result) */
 localStorage.setItem('gandi-cheez', 'hello world');
 const bad = localStorage.getItem('gandi-cheez');
 console.log(JSON.parse(bad))
+/* console.log(['apple', 'Banana', 'cherry'].sort());
+console.log(['apple', 'Banana', 'cherry'].sort((a, b) => a.localeCompare(b))); */
+
+// concept :flat
+/* const tags = [['php', 'css'], ['js'], ['html', 'scss']];
+console.log(tags.flat().length); */
+
+
+
+/* localStorage.setItem('user', JSON.stringify({name: "Project Name", city:"Noida"}));
+console.log(JSON.parse(localStorage.getItem('user'))); */
+
+/* const settings = {theme:'dark', fontSize:16};
+const asText = JSON.stringify(settings);
+localStorage.setItem('settings', asText);
+
+const textBack = localStorage.getItem('settings');
+const backToObject = JSON.parse(textBack)
+console.log(backToObject) */
+
+/* localStorage.setItem('user', JSON.stringify({name: "Monirul", city:'Noida'}));
+console.log(JSON.parse(localStorage.getItem('user'))); */
+
+/* console.log(localStorage.getItem('koi-aisi-key-jo-hai-hi-nahi'));
+const saved = localStorage.getItem('koi-aisi-key-jo-hai-hi-nahi');
+console.log(JSON.parse(saved)); */
+/* localStorage.setItem('hell', JSON.stringify('Hello world'));
+const bad = JSON.parse(localStorage.getItem('hell'));
+console.log(bad) */
+
+/* const items = ['b', 'a', 'c'];
+const sorted = items.sort();
+console.log(items === sorted)
+console.log(items) */
+
+/* const list = [1, 2, 3];
+console.log(list.map(n => n * 2))
+console.log(list.map(n => {return n * 2}))
+console.log(list.map(n => {n * 2}))
+console.log(list.map(n => ({val:n}))) */
+
+/* console.log(JSON.stringify({ a: 1, b: undefined, c: null }));
+
+console.log(JSON.stringify({ price: null }), JSON.stringify({ price: undefined })); */
+
+/* function handleSave(n){
+  console.log('chala, n=', n);
+}
+
+const btn = document.querySelector('#theme');
+btn.addEventListener('click', () => handleSave(5)) */
