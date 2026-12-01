@@ -34,8 +34,13 @@ cityButtons.forEach((button) =>
 
 // ---------- Theme ----------
 themeButton.addEventListener('click', () => {
-  document.body.classList.toggle('dark');
+  const isDark = document.body.classList.toggle('dark');
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
 });
+const savedTheme = localStorage.getItem('theme');
+if(savedTheme === 'dark'){
+  document.body.classList.add('dark');
+}
 
 // ---------- Card selection ----------
 listing.addEventListener('click', function (event) {
