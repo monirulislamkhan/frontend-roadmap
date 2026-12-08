@@ -206,7 +206,7 @@ const bad = localStorage.getItem('gandi-cheez');
 console.log(JSON.parse(bad))
  */
 
-localStorage.setItem('user', JSON.stringify('hello world'));
+/* localStorage.setItem('user', JSON.stringify('hello world'));
 function loadUser() {
   try{
     const getData = JSON.parse(localStorage.getItem('user'));
@@ -217,4 +217,64 @@ function loadUser() {
   }
 }
 
-console.log(loadUser())
+console.log(loadUser()) */
+
+// const t = setInterval(()=> console.log('h'), 1000);
+
+/* let i = 5;
+const t = setInterval(()=> {
+  console.log(i);
+  i--
+  if(i < 0){
+    clearInterval(t)
+  }
+}, 1000); */
+
+/* for (var i = 1; i <= 3; i++) {
+  setTimeout(() => console.log(i), 100);
+} */
+
+/* for (let i = 1; i <= 3; i++) {
+  setTimeout(() => console.log(i), 100);
+} */
+
+/* const countDown = document.querySelector('#countDown');
+let i = 45;
+const t = setInterval(()=> {
+  countDown.textContent = i;
+  i--
+  if(i < 0){
+    clearInterval(t)
+  }
+}, 1000) */
+
+/* console.log('1 — pehle');
+try{
+  console.log('try ki pehli line');
+  JSON.parse('{{{');
+  console.log('try ka andar, parse ke baad');
+} catch(e){
+  console.log('pakda', e.message)
+}
+console.log('2 — baad mein'); */
+
+/* try{
+  throw new Error('kharb data')
+} catch(e){
+  console.log('message:', e.message)
+  console.log('poora e:', e)
+} */
+
+function test(data){
+  try{
+    JSON.parse(data);
+    console.log('parse ho gaya');
+  } catch(error){
+    
+    console.log('pakda:', error)
+  } finally{
+    console.log('finally chala')
+  }
+}
+test('{"a":1}');
+test('{{{');

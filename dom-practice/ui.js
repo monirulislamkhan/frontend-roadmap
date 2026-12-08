@@ -20,6 +20,7 @@ function renderCards(list, listingElement) {
 }
 
 function applyFilters(city, search, propertyList, listingElement) {
+  console.log('filter chala');
   let allProperties = propertyList;
 
   if (city !== 'all') {

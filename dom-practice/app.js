@@ -12,11 +12,16 @@ const themeButton = document.querySelector('#theme');
 
 let currentCity = 'all';
 let currentSearch = '';
+let t;
 
 // ---------- Search ----------
 search.addEventListener('input', function (event) {
-  currentSearch = event.target.value.toLowerCase();
-  applyFilters(currentCity, currentSearch, properties, listing);
+  console.log('listener chala')
+  clearTimeout(t);
+  t = setTimeout (()=> {
+    currentSearch = event.target.value.toLowerCase();
+    applyFilters(currentCity, currentSearch, properties, listing);
+  }, 500);
 });
 
 // ---------- City filters ----------
