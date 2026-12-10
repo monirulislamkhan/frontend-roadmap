@@ -1,14 +1,16 @@
 # Senior Frontend Developer Roadmap
 
-> My personal 15-month roadmap: Senior UI Developer → Senior Frontend Developer. Updated weekly.
+> My personal 15-month roadmap: Senior UI Developer → Senior Frontend Developer.
 
-_Started: July 2026 | Last updated: 17 September 2026 | Commitment: 6–8 hours a week_
+_Started: July 2026 | Last updated: 10 December 2026 | Commitment: 25–30 minutes on most days_
+
+> **A note on the month numbers:** "Month 1", "Month 2" and so on are roadmap months, not calendar months. They move when a topic takes longer than planned, and some of them have. The milestone tests are the real measure here, not the calendar.
 
 ---
 
 ## PROGRESS SO FAR
 
-**Currently in: Phase 1 → Month 3. Month 1 and Month 2 are both complete — thirteen topics in all.**
+**Currently in: Phase 1 → Month 3, six of its seven topics done. Month 1 and Month 2 are both complete — thirteen topics in all.**
 
 Done so far:
 
@@ -22,6 +24,7 @@ Done so far:
 - **Item 5 — functions: complete (26 Aug)** — arrow syntax and the `({ })` trap, callbacks, `fn` vs `fn()`, `this`, and my own `myFilter` written from scratch
 - **Item 6 — the DOM: complete (03 Sep)** — a working property listing page: search, city filters, dark mode, and card selection through event delegation
 - **Month 2 — async JavaScript: complete (16–17 Sep)** — the event loop, Promises, `async/await`, `fetch` (GET and POST, query params, CORS), JSON, and closures. Written by hand along the way: a `wait(ms)` Promise wrapper, a fetch page with real loading and error states, and a counter that shows where a closure keeps its value.
+- **Month 3 — six of seven topics complete (02 Oct – 10 Dec)** — ES6 modules, tricky array and object patterns, localStorage with auth basics, dates and timers, debounce, and error handling with try/catch. The Month 1 project now runs as three ES modules, the theme choice survives a refresh, and the search box is debounced. Regex for form validation is the one topic left before the Month 3 project and the Phase 1 milestone test.
 
 The listing page is most of the Month 1 project already. Price and BHK filters are the two pieces left.
 
@@ -42,6 +45,10 @@ Some rules that came out of the practice and now apply everywhere:
 - A `<select multiple>` read with `.value` hands back only the first selected option. No error, no warning — the rest of the answer just disappears.
 - Check the right thing, not the nearby thing: `if (!response)` can never be true because an object is truthy — the real check is `if (!response.ok)`.
 - `console.log` takes commas; `new Error()` takes one argument. A comma there drops everything after it, silently.
+- A dot reads the name you typed; brackets read the value of what you typed. Most of my object-key bugs are this one sentence, forgotten.
+- Correct output does not mean correct code. A dead comparator on an already-sorted list looks exactly like a working one.
+- A check that can never be false is not a check. `if (!response)`, `if ("dark")` — read every guard and ask which case makes it true.
+- Code written is not proof. Code run, with the output in front of me, is.
 
 Still open in Phase 0: the Learning Log and the fixed calendar slots. Both are honest gaps, not finished work.
 
@@ -258,7 +265,7 @@ Still open in Phase 0: the Learning Log and the fixed calendar slots. Both are h
     - A Date becomes a string and does not come back as a Date. Calling a Date method on it afterwards throws.
     - `JSON.parse` on invalid text throws a real error, and the error even names the position of the bad character. It belongs inside `try/catch`, because the text always comes from somewhere I do not control.
 
-- [x] **Closures — an interview favourite** ✅ _(completed 16 Sep 2026; the `var` loop trap still to do)_
+- [x] **Closures — an interview favourite** ✅ _(completed 16 Sep 2026; the `var` loop trap done 05 Dec 2026)_
   - A function remembers the variables of the place where it was _created_, even after that place is gone
   - The classic example: a counter function that keeps its own private count
   - Where you already use them without knowing: every event handler that reads an outer variable
@@ -268,7 +275,7 @@ Still open in Phase 0: the Learning Log and the fixed calendar slots. Both are h
     - Where the count lives: the outer function created it, but it does not die when that function finishes, because the returned function is still using it.
     - The direction only goes one way — the inner function can see outwards, nothing can see inwards. That is what makes the count private: no code outside can reach in and set it to 100.
     - I had been writing closures for weeks without the name. Every click handler in the Month 1 project reads a variable declared outside it, long after that line finished running. React's `useState` is built on the same idea.
-    - Still to do: the `var` in a loop with `setTimeout` trap.
+    - The `var` loop trap, run at last: three `setTimeout`s inside a `var` loop all printed `4`, not `1 2 3`. My guess was `3 3 3`, which was wrong in an interesting way — the number they share is the one that failed the loop condition, so it is always one past the end. `var` is function-scoped, so all three callbacks read the same `i`; `let` creates a fresh one per round and prints `1 2 3`.
 
 **Month 2 project:** _Live Data Dashboard_ — **about two-thirds built**
 — Fetch data from a free public API (weather, currency, anything) and display it. Handle everything: loading spinner, error message, retry button. This exact pattern comes up in React every single day.
@@ -277,47 +284,103 @@ Still open in Phase 0: the Learning Log and the fixed calendar slots. Both are h
 
 ### Month 3 — Polish + Modules
 
-- [ ] **ES6 modules: `import/export`**
+- [x] **ES6 modules: `import/export`** ✅ _(completed 02 Oct 2026)_
   - Named exports (`export const x`) vs default export (`export default`) — and how each is imported (`{ x }` vs any name)
   - One file, one job: `data.js`, `filters.js`, `render.js` instead of one giant file
   - In the browser: `<script type="module">` — and note: modules are deferred by default
   - Circular imports: what the warning means (A imports B imports A) — avoid by moving shared stuff to a third file
   - _Practice: split your Month 1 project into 3 module files. It should work exactly the same after the split._
+    - ✅ Done. The listing project is now `properties.js` (the data and `priceLabel`), `ui.js` (`renderCards`, `applyFilters`) and `app.js` (the elements, the state and the listeners). `ui.js` takes both the data and the target element as parameters, so it knows nothing about the page it is drawing on.
+    - The lesson that cost two rounds of `priceLabel is not defined`: an import only works inside the file it is written in. Importing something in `app.js` does not make it available to `ui.js`.
+    - Linking happens before anything runs. A single misspelled import name stops the whole module graph, and the position of the `import` line makes no difference — an imported file runs first either way.
+    - `export { cities as cityList }` looks like an object but is not one. Writing `as` inside a real object literal is a SyntaxError, which is the proof.
 
-- [ ] **Tricky array/object patterns: flattening nested data, grouping**
+
+
+- [x] **Tricky array/object patterns: flattening nested data, grouping** ✅ _(completed 03 Nov 2026)_
   - `flat()` and `flatMap()` for arrays inside arrays
   - Grouping with `reduce`: properties → `{ Noida: [...], Gurgaon: [...] }`
   - Removing duplicates with `Set`: `[...new Set(array)]`
   - `Map` (the data structure) at read level: like an object but any key type and keeps order
   - Sorting an array of objects by a key (price, name) — ascending and descending; strings with `localeCompare`
   - _Practice: from your properties array, build a "count per city" object and a unique list of cities. Both with reduce/Set, no loops._
+    - ✅ Both done, and this topic took the longest of the three months so far. The counting line itself is small — `obj[key] = (obj[key] ?? 0) + 1` — but every piece of it had to be built separately before it made sense.
+    - A dot reads the name you typed; brackets read the value of what you typed. `obj.city` looks for a key literally called "city" and quietly returns `undefined` when there isn't one. No error, which is exactly why it is dangerous.
+    - The brackets around `(obj[key] ?? 0)` are not decoration. `+` binds tighter than `??`, so without them the line means `obj[key] ?? (0 + 1)` and every count comes out as 1. My formatter kept deleting brackets I had put in the wrong place — that deletion was the clue, because a formatter only removes brackets that change nothing.
+    - `reduce` finally clicked by filling in a round-by-round table and then checking it against a real breakpoint in DevTools. The rule in one line: whatever you return becomes the next round's accumulator, and the starting value is used exactly once.
+    - Breakpoints replaced `console.log` guessing. Sources tab, click the line number, reload, read `acc` and the current item in the Scope panel, press F8 for the next round.
+    - `new Set(array)` removes duplicates, uses `.size` rather than `.length`, and is not an array — `.sort()` on it fails outright. `[...new Set(list.map(...))]` is how filter buttons get built from the data itself.
+    - The most dangerous bug of the three months: `.sort((a, b) => a - b)` on strings gave the right answer. Subtracting two strings is `NaN`, `sort` leaves the order alone, and the list happened to be alphabetical already. Correct output, broken code.
+    - So: numbers need `(a, b) => a - b`, plain lowercase strings are fine with `.sort()`, and anything with mixed case or accents wants `localeCompare`. Also `[10, 9, 100, 1].sort()` gives `[1, 10, 100, 9]`, because the default sort compares them as text.
+    - `sort` changes the original array and returns that same array, so `[...arr].sort()` is the safe form — which matters later in React.
+    - `flat()` opens one level only; `flat(2)` and `flat(Infinity)` go deeper, and `flatMap` is `map` followed by `flat(1)`.
+    - The rule that decides the method: a list turning into another list is `map`; a list turning into one thing is `reduce`. Building a list with `reduce` and spread works but copies the whole array every round.
+    - `push` changes the original array and hands back the new **length**, not the array. Spread builds a new one. React needs the new one, because it compares references.
 
-- [ ] **localStorage basics**
+
+
+- [x] **localStorage basics** ✅ _(completed 23 Nov 2026)_
   - `setItem`, `getItem`, `removeItem`, `clear` — and the rule: it only stores strings
   - So: `JSON.stringify` on the way in, `JSON.parse` on the way out
   - `getItem` on a missing key returns `null` — handle it with a default
   - Where an auth token would live, and what that costs: anything in localStorage is readable by any script running on the page
   - Write two small helpers, `save(key, data)` and `load(key, fallback)`, and reuse them everywhere
   - _Practice: add a "favourite" button to your property cards; favourites must survive a page refresh._
+    - ✅ Done with the dark-mode choice rather than favourites — same save, read and default pattern, on something the page already had. Three tests passed: dark survives a reload, light survives a reload, and with the key deleted the page falls back to the system setting. The favourites button itself is still open.
+    - Storage only speaks strings. Putting an object in directly saves the text `[object Object]` and the data is gone, with no error anywhere.
+    - A missing key returns `null`, and `JSON.parse(null)` returns `null` without complaining. Bad text, on the other hand, throws — which is why the read belongs in `try/catch`. The text in storage can be written by old code, by another library, or by hand in DevTools.
+    - Two checks I wrote that could never be false: `if ("dark")` and `if (savedTheme)`. Both are always truthy, so the condition was decoration. The real one is `savedTheme === "dark"`.
+    - `sessionStorage` has the same API and lives for one tab. Opening a second tab and finding it empty is the whole explanation.
+    - Tokens go in a request header: `Authorization: "Bearer " + token`. Writing `header:` instead of `headers:` sends nothing at all, and the 401 that comes back looks completely genuine.
+    - 401 means the server does not know who you are — send the user to log in and clear the token. 403 means it knows and still says no — show a message, do not log anyone out.
+    - Anything in localStorage can be read by any script on the page. An `httpOnly` cookie cannot be read by JavaScript at all, which is the trade-off worth being able to state out loud.
 
-- [ ] **Dates and timers — small but daily**
+
+
+- [x] **Dates and timers — small but daily** ✅ _(completed 05 Dec 2026)_
   - `new Date()`, `getFullYear/Month/Date`, and the month-starts-at-0 trap
   - Formatting: `toLocaleDateString("en-IN")` — good enough; no date library while learning
   - `Date.now()` for timestamps; `setInterval` + `clearInterval` (and why you must clear)
   - _Practice: show "posted X days ago" on each property card from a `postedOn` date field._
+    - ✅ The topic is done; the practice I actually ran was a working countdown rather than the "days ago" label, which is still open on the listing page.
+    - The month really does start at zero: `new Date(2026, 1, 15)` is 15 February. Only the month. The string form, `new Date("2026-12-25")`, avoids the whole question.
+    - `toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })` is enough formatting for anything I build right now. The locale tag is language in lowercase, country in capitals.
+    - The rule worth keeping: store ISO, display local. `toISOString()` converts to UTC, and from IST that can move the date back by a day.
+    - `setInterval` is already the loop. Wrapping it in a `for` loop creates several timers that never stop — I wrote that version first and it would have left five of them running.
+    - A timer returns a number, and that number is the only way to stop it later. The counter has to live outside the callback, or it resets on every tick.
+    - An arrow function written on one line has no braces, so a second statement cannot go in it. That, not the timer, was what actually blocked the countdown.
 
-- [ ] **Debounce — for the search box**
+
+
+- [x] **Debounce — for the search box** ✅ _(completed 07 Dec 2026)_
   - The problem: `input` fires on every keystroke; you do not want to filter/fetch 20 times per second
   - The pattern: wait until the user stops typing for 300ms, then run — built with `setTimeout` + `clearTimeout` (a closure in action!)
   - Write `debounce(fn, delay)` yourself once; understand it, then reuse it
   - _Practice: add debounce to your Month 1 search box and log how many times filtering runs before vs after._
+    - ✅ Done on the real search box, and the counts are the proof: typing "noida" fires the listener 5 times and now runs the filter once.
+    - The order matters and I had it backwards at first. Cancel the previous timer, then start a new one. Starting first and cancelling after cancels the one you just made.
+    - The timer id has to live outside the listener. Declared inside, every keystroke gets its own id and there is nothing left to cancel.
+    - Debounce collapses a burst; it does not reduce the total number of events. The listener still runs on every key — only the expensive work waits.
+    - An hour went into a log that would not appear, and the three causes are worth writing down: the file had not actually been saved, then the browser was serving cached JavaScript until a hard reload, and then the log had been moved into the listener instead of the filter, so the number it printed proved nothing.
 
-- [ ] **Proper error handling with `try/catch`**
+
+
+- [x] **Proper error handling with `try/catch`** ✅ _(completed 10 Dec 2026)_
   - `try/catch/finally` — and `throw new Error("message")` for your own errors
   - The `Error` object: `error.message` is what you show; `error.stack` is where it happened
   - Catch errors where you can _do something about them_ (show a message), not everywhere
   - The sin to avoid: an empty `catch {}` that silently eats errors
   - _Practice: in your dashboard project, make sure every failure path shows the user a readable message — never a blank screen, never only a console error._
+    - ✅ The topic is done through a small `getSettings()` function run in three states — nothing saved, junk saved, and real data saved. The dashboard pass itself is still open.
+    - The damage an error does is not the red line, it is that nothing below it runs. A broken value in the middle of a file kills every line after it.
+    - Inside `try`, the lines above the failure do run and the lines below it do not. So a half-finished job is the normal case, which is the argument for keeping `try` small.
+    - `catch` catches whatever was thrown, including a plain string — and a string has no `.message`, so the reason silently becomes `undefined`. Always `throw new Error("...")`.
+    - `throw` is a stop, not a message. A function dies at that line, and without a `catch` anywhere the whole script stops with it.
+    - `finally` runs on all three paths — success, failure, and an early `return` — which is why the spinner and the disabled button belong there and nowhere else.
+    - One `catch` handles both kinds of error without caring where they came from: the one I threw myself for missing data, and the one `JSON.parse` threw for junk data.
+    - The sin, stated plainly: an empty `catch {}` eats the reason and leaves you with a blank screen and a clean console.
+
+
 
 - [ ] **Regex — only enough for validation (do not go deep)**
   - Read level: `/^\d{10}$/` = exactly 10 digits (phone); a simple email pattern
@@ -325,7 +388,9 @@ Still open in Phase 0: the Learning Log and the fixed calendar slots. Both are h
   - Rule: copy a well-known validation pattern, understand its parts, move on. Regex mastery is NOT on this roadmap.
   - _Practice: validate a 10-digit phone and a simple email in your Month 3 form project._
 
-**Month 3 project:** _Form + Validation + Storage_ — A property-enquiry form: validation (email, phone), showing errors, saving to localStorage on submit, and rendering the list of saved entries.
+**Month 3 project:** _Form + Validation + Storage_ — **not started**
+— A property-enquiry form: validation (email, phone), showing errors, saving to localStorage on submit, and rendering the list of saved entries.
+— The form from Month 1 is the starting point, and it has two known bugs to fix first: an empty area field becomes `NaN`, and the result message never hides once it has been shown.
 
 ### ✋ PHASE 1 MILESTONE TEST (pass this before moving on):
 
